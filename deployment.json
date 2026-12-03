@@ -1,13 +1,24 @@
 {
   "network": "genlayer testnet bradbury phase 3",
-  "address": "0xF6e7dcce5B9A6B4e64b21C8B485070D23eEEade6",
-  "tx": "0x822e82d2e5794996465845481756c71f5f0fb853ca93a300132b32e831c895db",
+  "address": "0x3fe56831A054E10234c6Ef5ED5ae0d13CaFC1B4a",
+  "tx": "0xed63ceca2aca5077e700f1dcad16908bb3094fd8d8e22b26858b62953eaecd5d",
   "deployer": "0xBdB591cDdd787956a4fB17a8f4C325366525EfD2",
-  "deployed_at": "2026-11-26T16:38:22.832Z",
-  "explorer": "https://scan.bradbury.genlayer.com/address/0xF6e7dcce5B9A6B4e64b21C8B485070D23eEEade6",
-  "previous": {
-    "network": "genlayer testnet bradbury phase 2",
-    "address": "0x76440888010A9d414011015de355D10C463A1EC9",
-    "why_replaced": "Bradbury moved to Phase 3 on 2026-11-25 and Phase 2 courts give no new rulings; deployed again with the same code, only the runner line changed"
-  }
+  "deployed_at": "2026-12-03T21:57:21.637Z",
+  "explorer": "https://scan.bradbury.genlayer.com/address/0x3fe56831A054E10234c6Ef5ED5ae0d13CaFC1B4a",
+  "previous": [
+    {
+      "network": "genlayer testnet bradbury phase 3",
+      "address": "0xF6e7dcce5B9A6B4e64b21C8B485070D23eEEade6",
+      "tx": "0x822e82d2e5794996465845481756c71f5f0fb853ca93a300132b32e831c895db",
+      "deployer": "0xBdB591cDdd787956a4fB17a8f4C325366525EfD2",
+      "deployed_at": "2026-11-26T16:38:22.832Z",
+      "explorer": "https://scan.bradbury.genlayer.com/address/0xF6e7dcce5B9A6B4e64b21C8B485070D23eEEade6",
+      "why_replaced": "Its validators compared only the verdict and the evidence digest, never that the digest matched the ruling, so a leader could keep both while dropping the asset or changing an amount or a candle. Validators now compare the whole ruling with their own reading, the digest covers every field, and the contract checks the agreed ruling against its digest before storing it. Its proof is kept in results/before_binding/."
+    },
+    {
+      "network": "genlayer testnet bradbury phase 2",
+      "address": "0x76440888010A9d414011015de355D10C463A1EC9",
+      "why_replaced": "Bradbury moved to Phase 3 on 2026-11-25 and Phase 2 courts give no new rulings; deployed again with the same code, only the runner line changed"
+    }
+  ]
 }

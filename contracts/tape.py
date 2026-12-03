@@ -307,12 +307,11 @@ def _usd(units: int) -> str:
 
 
 def evidence(chain_id: int, tx: str, trader: str, got: dict) -> str:
-    """A digest of what the round agreed: anyone can recompute it from the chain and the two exchanges."""
-    line = "|".join([str(chain_id), tx, trader, got.get("verdict", ""), str(got.get("block", "")), str(got.get("time", "")),
-                     got.get("side", ""), got.get("base_token", ""), got.get("base_amount", ""), got.get("usd_token", ""),
-                     got.get("usd_amount", ""), ",".join(got.get("okx", [])), ",".join(got.get("coinbase", [])),
-                     str(got.get("miss_bps", ""))])
-    return hashlib.sha256(line.encode("utf-8")).hexdigest()
+    """A digest of the whole ruling, every field but the digest itself: anyone can recompute it from the stored ruling,
+    and from the chain and the two exchanges."""
+    body = {k: v for k, v in got.items() if k != "evidence"}
+    return hashlib.sha256(json.dumps({"chain": chain_id, "tx": tx, "trader": trader, "ruling": body},
+                                     sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
 def check(chain_id: int, tx: str, trader: str, now: int) -> dict:
@@ -356,11 +355,16 @@ class Tape(gl.contract.Contract):
         def agree(leaders_res) -> bool:
             if not isinstance(leaders_res, gl.vm.Return) or not isinstance(leaders_res.calldata, dict):
                 return False
-            mine, theirs = check(chain, tx, who, now), leaders_res.calldata
-            return all(mine.get(k) == theirs.get(k) for k in ("verdict", "evidence"))
+            # Every field of a ruling is read from the chain and the exchanges and computed in code, so a validator
+            # checks all of them against its own reading: the asset, the amounts, both candles, the band and the
+            # reason, not only the verdict. A leader that keeps the right verdict and digest but drops or changes any
+            # field is voted down.
+            return check(chain, tx, who, now) == leaders_res.calldata
 
         got = gl.vm.run_nondet(lead, agree)
         verdict = str(got.get("verdict", "")) if isinstance(got, dict) else ""
+        if verdict in FINAL and (got.get("evidence") != evidence(chain, tx, who, got) or got.get("asset") not in MARKETS):
+            return json.dumps({"ok": False, "verdict": UNREADABLE, "error": "the agreed ruling is incomplete or does not match its own digest; nothing changed."})
         if verdict not in FINAL:
             if verdict in (PENDING, UNCHECKABLE, SPLIT):
                 return json.dumps({"ok": False, "verdict": verdict, "error": str(got.get("why", "")) + " Nothing changed."})

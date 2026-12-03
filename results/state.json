@@ -1,7 +1,7 @@
 {
   "transcript": [
     "Tape, proven on GenLayer Bradbury with real Base swaps",
-    "  court 0xF6e7dcce5B9A6B4e64b21C8B485070D23eEEade6 | asked by pchg 0xbdb591cddd787956a4fb17a8f4c325366525efd2 | the fill: two Base RPCs; the market: OKX and Coinbase one-minute candles",
+    "  court 0x3fe56831A054E10234c6Ef5ED5ae0d13CaFC1B4a | asked by pchg 0xbdb591cddd787956a4fb17a8f4c325366525efd2 | the fill: two Base RPCs; the market: OKX and Coinbase one-minute candles",
     "\nrulings",
     "  PASS  a purchase inside the minute's band: FAIR, wanted FAIR | The trader bought at $1708.89 per ETH; the market traded $1708.56 to $1712.82 that minute, within the band.",
     "  PASS  a purchase 65 bps over the band, within the tolerance: FAIR, wanted FAIR | The trader bought at $1727.93 per ETH; the market traded $1712.15 to $1716.73 that minute, 65 bps outside it, within the 100 bps tolerance.",
@@ -97,39 +97,39 @@
   "txs": [
     {
       "label": "rule FAIR_IN_BAND",
-      "hash": "0xdf1a5f94039c6d1a17c2e767a6ed65ff83667ec8ab6ec012798b180ea6b2d256"
+      "hash": "0xd207ae99f7ecfc0f83f1ae7f7c4bfee238a636500bc0fa9bb8d3c27f5717650f"
     },
     {
       "label": "rule FAIR_TOLERANCE",
-      "hash": "0xb3fbe08478136b745096ba3ab709564c4b15ae712d830b73d2ca3d896c791d7c"
+      "hash": "0x896afb46a581236853f1cb7c8398d653e212c643bce439ff0ed92be777b11f14"
     },
     {
       "label": "rule OFF_MARKET_FEE",
-      "hash": "0x2ae86c7cb53c2d6eb317ddf8c65336890f8f60929ef6a7ed10112a813f34467c"
+      "hash": "0x7d80045b36891058c843f066d2c7d4d5e7e5c170626987ded722a9458f837dc0"
     },
     {
       "label": "rule FEE_TAKER",
-      "hash": "0x34b4ff4e53d5bbf5a976ecabaabbff16844b8f8ce62ccceea7a3b11c5d38802d"
+      "hash": "0xdd2bafd8ba83fce6fe5d1ed46c2f55898b22e677023df8720120e5bf87e968e3"
     },
     {
       "label": "rule STRANGER",
-      "hash": "0x67c20cb5bf34872501ffed1827d76a25d6f6e6d3a3bec413dc084a60e00dc7db"
+      "hash": "0x73e17afe5440f24505fcd77851f01ee1ea6ba56f95765b3ed26792da6c9b83b6"
     },
     {
       "label": "rule UNKNOWN",
-      "hash": "0xeeebf37f67a5f14009ba5bd4590ef45df41b41eae4bd87fe2c8a4b07919fff90"
+      "hash": "0xb09c3115877bc55811defdda4a8630875a0659204e12614edf545eab109d0987"
     },
     {
       "label": "rule OTHER_CHAIN",
-      "hash": "0x4cb28b3246893d5b36b423540089ad31e223cd5c5f19bc9592df02ad30b1064a"
+      "hash": "0x9a6668723dc74626379fecc427865d3f2af8bcb24c3fa57c510273328550f71d"
     },
     {
       "label": "rule again",
-      "hash": "0xf0fec6161528fcd6230355a8aa85db9e63d637991eed4ed5490ee2ed399bd427"
+      "hash": "0x113297b581d166e7c2bc74505836afd861f1f1d82f780af7e8e73463e8152b2b"
     }
   ],
   "FAIR_IN_BAND": {
-    "hash": "0xdf1a5f94039c6d1a17c2e767a6ed65ff83667ec8ab6ec012798b180ea6b2d256",
+    "hash": "0xd207ae99f7ecfc0f83f1ae7f7c4bfee238a636500bc0fa9bb8d3c27f5717650f",
     "status": "ACCEPTED",
     "result": "FINISHED_WITH_RETURN",
     "ruling": {
@@ -142,7 +142,7 @@
         "171018000000",
         "170984000000"
       ],
-      "evidence": "ecca90a770636edd94b7931f24cff0a68358bacf1b68b9c44276c0a38dfc2268",
+      "evidence": "2be814c01d7bf79316926a52f638526a716bcc863eb7bb77d667dfc04e055fc0",
       "high": 171282000000,
       "low": 170856000000,
       "minute": 1795360380,
@@ -163,7 +163,7 @@
       "chain": 8453,
       "tx": "0x21193672799778dada49e6680374c7f22f90ce4a17356fbabb11b3e4a5b36d90",
       "trader": "0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59",
-      "ruled_at": 1795711439,
+      "ruled_at": 1796335044,
       "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
       "sources": {
         "fill": [
@@ -179,7 +179,7 @@
     "final": true
   },
   "FAIR_TOLERANCE": {
-    "hash": "0xb3fbe08478136b745096ba3ab709564c4b15ae712d830b73d2ca3d896c791d7c",
+    "hash": "0x896afb46a581236853f1cb7c8398d653e212c643bce439ff0ed92be777b11f14",
     "status": "ACCEPTED",
     "result": "FINISHED_WITH_RETURN",
     "ruling": {
@@ -192,7 +192,7 @@
         "171436000000",
         "171238000000"
       ],
-      "evidence": "43fe5904889442bc5f02c32b38f3e7849fa96eeba0219b09d36a58cc06e9bebe",
+      "evidence": "77ee2102572fa7708e7241e6fafdc1267446ae8898eb497e3709aba7972c6234",
       "high": 171673000000,
       "low": 171215000000,
       "minute": 1795361040,
@@ -213,7 +213,7 @@
       "chain": 8453,
       "tx": "0x3c30c2c2cab9cd4cc15497e318f0c0d62f05fa93f0dc389c4715733b11b8790e",
       "trader": "0x4a7af46bc8abc00048c6c7920a1488daf568366c",
-      "ruled_at": 1795711454,
+      "ruled_at": 1796335069,
       "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
       "sources": {
         "fill": [
@@ -229,7 +229,7 @@
     "final": true
   },
   "OFF_MARKET_FEE": {
-    "hash": "0x2ae86c7cb53c2d6eb317ddf8c65336890f8f60929ef6a7ed10112a813f34467c",
+    "hash": "0x7d80045b36891058c843f066d2c7d4d5e7e5c170626987ded722a9458f837dc0",
     "status": "ACCEPTED",
     "result": "FINISHED_WITH_RETURN",
     "ruling": {
@@ -242,7 +242,7 @@
         "171584000000",
         "171568000000"
       ],
-      "evidence": "8800edf3b6151c160ec11759a74065190e5d7d5fab117881d98f3cd8849b8ad8",
+      "evidence": "badbe5553a9e5fe9a90b936b17739fcc6384cbe361dd63a00963898c2c254021",
       "high": 171839000000,
       "low": 171456000000,
       "minute": 1795362060,
@@ -263,7 +263,7 @@
       "chain": 8453,
       "tx": "0xc64dd1516887f7944ce49a7383c3c1510f1ae9bcf733b8b812732c15c1a6c157",
       "trader": "0xd01d926e64b15eab812c9c26ecf99a340dc99277",
-      "ruled_at": 1795711468,
+      "ruled_at": 1796335093,
       "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
       "sources": {
         "fill": [
@@ -279,7 +279,7 @@
     "final": true
   },
   "FEE_TAKER": {
-    "hash": "0x34b4ff4e53d5bbf5a976ecabaabbff16844b8f8ce62ccceea7a3b11c5d38802d",
+    "hash": "0xdd2bafd8ba83fce6fe5d1ed46c2f55898b22e677023df8720120e5bf87e968e3",
     "status": "ACCEPTED",
     "result": "FINISHED_WITH_RETURN",
     "ruling": {
@@ -288,7 +288,7 @@
     "final": true
   },
   "STRANGER": {
-    "hash": "0x67c20cb5bf34872501ffed1827d76a25d6f6e6d3a3bec413dc084a60e00dc7db",
+    "hash": "0x73e17afe5440f24505fcd77851f01ee1ea6ba56f95765b3ed26792da6c9b83b6",
     "status": "ACCEPTED",
     "result": "FINISHED_WITH_RETURN",
     "ruling": {
@@ -297,7 +297,7 @@
     "final": true
   },
   "UNKNOWN": {
-    "hash": "0xeeebf37f67a5f14009ba5bd4590ef45df41b41eae4bd87fe2c8a4b07919fff90",
+    "hash": "0xb09c3115877bc55811defdda4a8630875a0659204e12614edf545eab109d0987",
     "status": "ACCEPTED",
     "result": "FINISHED_WITH_RETURN",
     "ruling": {
@@ -306,7 +306,7 @@
     "final": true
   },
   "OTHER_CHAIN": {
-    "hash": "0x4cb28b3246893d5b36b423540089ad31e223cd5c5f19bc9592df02ad30b1064a",
+    "hash": "0x9a6668723dc74626379fecc427865d3f2af8bcb24c3fa57c510273328550f71d",
     "status": "ACCEPTED",
     "result": "FINISHED_WITH_RETURN",
     "ruling": {

@@ -182,6 +182,52 @@ def main():
     world(m, gl, receipt(sell(1 * E, 1702_000000)))
     check_("the same sources give the same digest every time", run(m, gl)["evidence"] == lead["evidence"])
 
+    print("\na leader that keeps the verdict but drops or changes what is stored")
+    world(m, gl, receipt(sell(1 * E, 1650_000000)))
+    honest = run(m, gl)
+    real = gl.vm.run_nondet
+
+    def lying(change, redigest):
+        def round_(lead, agree):
+            told = change(dict(lead()))
+            if redigest:
+                told["evidence"] = m.evidence(8453, TX, TRADER, told)
+            if not agree(gl.vm.Return(told)):
+                raise stub.RoundFailed("validators did not agree")
+            return told
+        return round_
+
+    def without(key):
+        return lambda r: {k: v for k, v in r.items() if k != key}
+
+    for label, change in (("with the asset missing", without("asset")),
+                          ("with the amount sold changed", lambda r: dict(r, base_amount=str(int(r["base_amount"]) * 2))),
+                          ("with the amount received changed", lambda r: dict(r, usd_amount=str(int(r["usd_amount"]) * 2))),
+                          ("with OKX's candle changed", lambda r: dict(r, okx=[r["okx"][0], r["okx"][1], "1"])),
+                          ("with Coinbase's candle changed", lambda r: dict(r, coinbase=[r["coinbase"][0], r["coinbase"][1], "1"])),
+                          ("with the band changed", lambda r: dict(r, low=1)),
+                          ("with the miss changed", lambda r: dict(r, miss_bps=0)),
+                          ("with the stated reason changed", lambda r: dict(r, why="filled at the market")),
+                          ("with an extra field", lambda r: dict(r, refund_to=FEE))):
+        for redigest in (False, True):
+            c = stub.fresh(m)
+            gl.vm.run_nondet = lying(change, redigest)
+            try:
+                c.rule(8453, TX, TRADER)
+                refused = False
+            except stub.RoundFailed:
+                refused = True
+            gl.vm.run_nondet = real
+            check_("the right verdict " + ("and a digest recomputed to match" if redigest else "and the honest digest") + ", " + label
+                   + ": voted down, nothing stored", refused and json.loads(c.ruling(8453, TX, TRADER)) == {"exists": False})
+    c = stub.fresh(m)
+    out = json.loads(c.rule(8453, TX, TRADER))
+    stored = json.loads(c.ruling(8453, TX, TRADER))
+    body = {k: v for k, v in stored.items() if k not in ("chain", "tx", "trader", "ruled_at", "by", "sources")}
+    check_("a valid complete result still stores, with its sources, and its digest is recomputable from the stored fields",
+           out["ok"] and stored["verdict"] == "OFF_MARKET" and stored["asset"] == "ETH" and len(stored["sources"]["market"]) == 2
+           and m.evidence(8453, TX, TRADER, body) == stored["evidence"] == honest["evidence"])
+
     if "--live" in sys.argv:
         live()
 

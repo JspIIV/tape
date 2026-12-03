@@ -9,7 +9,7 @@ description: Get an Internet Court ruling on whether an agent's on-chain swap fi
 
 | Contract | Address | Source |
 |---|---|---|
-| Tape (Intelligent Contract, the court) | `0xF6e7dcce5B9A6B4e64b21C8B485070D23eEEade6` | `contracts/tape.py` |
+| Tape (Intelligent Contract, the court) | `0x3fe56831A054E10234c6Ef5ED5ae0d13CaFC1B4a` | `contracts/tape.py` |
 
 RPC: `https://rpc.bradbury.genlayer.com` (genlayer-js 2.1.0; reads only, sends go to `https://rpc.testnet-chain.genlayer.com`). A ruling is final about half an hour after its round. Explorer: `https://scan.bradbury.genlayer.com`.
 

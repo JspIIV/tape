@@ -1,0 +1,266 @@
+{
+  "court": "0xF6e7dcce5B9A6B4e64b21C8B485070D23eEEade6",
+  "checks": [
+    {
+      "label": "a purchase inside the minute's band: FAIR, wanted FAIR",
+      "ok": true,
+      "detail": "The trader bought at $1708.89 per ETH; the market traded $1708.56 to $1712.82 that minute, within the band."
+    },
+    {
+      "label": "a purchase 65 bps over the band, within the tolerance: FAIR, wanted FAIR",
+      "ok": true,
+      "detail": "The trader bought at $1727.93 per ETH; the market traded $1712.15 to $1716.73 that minute, 65 bps outside it, within the 100 bps tolerance."
+    },
+    {
+      "label": "a sale at the pool price, with 3% taken by a fee in the same transaction: OFF_MARKET, wanted OFF_MARKET",
+      "ok": true,
+      "detail": "The trader sold at $1663.19 per ETH; the market traded $1714.56 to $1718.39 that minute, 299 bps below its low."
+    },
+    {
+      "label": "the fee taker in that transaction, who only received: not a swap: nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "an account the swap never touched: nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "a hash Base never saw: nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "a chain the court does not read: nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "fair() is true for a FAIR fill",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "fair() is false for an OFF_MARKET fill",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "fair() is false for a fill never ruled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "the off-market ruling records what the trader really got, both candles, the band and the miss",
+      "ok": true,
+      "detail": "sold 14576283077104539 wei for 24243217 USDC units, band 171456000000..171839000000, miss 299 bps"
+    },
+    {
+      "label": "the ruling carries an evidence digest anyone can recompute",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "asking again about a ruled fill leaves the ruling as it was",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "the court lists exactly the three rulings",
+      "ok": true,
+      "detail": "OFF_MARKET, FAIR, FAIR"
+    }
+  ],
+  "rulings": {
+    "FAIR_IN_BAND": {
+      "asset": "ETH",
+      "base_amount": "34232297057351770",
+      "base_token": "0x4200000000000000000000000000000000000006",
+      "block": 60850025,
+      "coinbase": [
+        "170856000000",
+        "171018000000",
+        "170984000000"
+      ],
+      "evidence": "ecca90a770636edd94b7931f24cff0a68358bacf1b68b9c44276c0a38dfc2268",
+      "high": 171282000000,
+      "low": 170856000000,
+      "minute": 1795360380,
+      "miss_bps": 0,
+      "okx": [
+        "171093000000",
+        "171282000000",
+        "171245000000"
+      ],
+      "price": 170889431994,
+      "side": "BUY",
+      "time": 1795360380,
+      "tolerance_bps": 100,
+      "usd_amount": "58499378",
+      "usd_token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "verdict": "FAIR",
+      "why": "The trader bought at $1708.89 per ETH; the market traded $1708.56 to $1712.82 that minute, within the band.",
+      "chain": 8453,
+      "tx": "0x21193672799778dada49e6680374c7f22f90ce4a17356fbabb11b3e4a5b36d90",
+      "trader": "0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59",
+      "ruled_at": 1795711439,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": {
+        "fill": [
+          "https://base-rpc.publicnode.com",
+          "https://base.drpc.org"
+        ],
+        "market": [
+          "https://www.okx.com/api/v5/market/history-candles?bar=1m&limit=1&instId=ETH-USDT",
+          "https://api.exchange.coinbase.com/products/ETH-USD/candles"
+        ]
+      }
+    },
+    "FAIR_TOLERANCE": {
+      "asset": "ETH",
+      "base_amount": "9993904737912557",
+      "base_token": "0x4200000000000000000000000000000000000006",
+      "block": 60853441,
+      "coinbase": [
+        "171215000000",
+        "171436000000",
+        "171238000000"
+      ],
+      "evidence": "43fe5904889442bc5f02c32b38f3e7849fa96eeba0219b09d36a58cc06e9bebe",
+      "high": 171673000000,
+      "low": 171215000000,
+      "minute": 1795361040,
+      "miss_bps": 65,
+      "okx": [
+        "171458000000",
+        "171673000000",
+        "171500000000"
+      ],
+      "price": 172793211991,
+      "side": "BUY",
+      "time": 1795361063,
+      "tolerance_bps": 100,
+      "usd_amount": "17268789",
+      "usd_token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "verdict": "FAIR",
+      "why": "The trader bought at $1727.93 per ETH; the market traded $1712.15 to $1716.73 that minute, 65 bps outside it, within the 100 bps tolerance.",
+      "chain": 8453,
+      "tx": "0x3c30c2c2cab9cd4cc15497e318f0c0d62f05fa93f0dc389c4715733b11b8790e",
+      "trader": "0x4a7af46bc8abc00048c6c7920a1488daf568366c",
+      "ruled_at": 1795711454,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": {
+        "fill": [
+          "https://base-rpc.publicnode.com",
+          "https://base.drpc.org"
+        ],
+        "market": [
+          "https://www.okx.com/api/v5/market/history-candles?bar=1m&limit=1&instId=ETH-USDT",
+          "https://api.exchange.coinbase.com/products/ETH-USD/candles"
+        ]
+      }
+    },
+    "OFF_MARKET_FEE": {
+      "asset": "ETH",
+      "base_amount": "14576283077104539",
+      "base_token": "0x4200000000000000000000000000000000000006",
+      "block": 60858457,
+      "coinbase": [
+        "171456000000",
+        "171584000000",
+        "171568000000"
+      ],
+      "evidence": "8800edf3b6151c160ec11759a74065190e5d7d5fab117881d98f3cd8849b8ad8",
+      "high": 171839000000,
+      "low": 171456000000,
+      "minute": 1795362060,
+      "miss_bps": 299,
+      "okx": [
+        "171718000000",
+        "171839000000",
+        "171815000000"
+      ],
+      "price": 166319608858,
+      "side": "SELL",
+      "time": 1795362067,
+      "tolerance_bps": 100,
+      "usd_amount": "24243217",
+      "usd_token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "verdict": "OFF_MARKET",
+      "why": "The trader sold at $1663.19 per ETH; the market traded $1714.56 to $1718.39 that minute, 299 bps below its low.",
+      "chain": 8453,
+      "tx": "0xc64dd1516887f7944ce49a7383c3c1510f1ae9bcf733b8b812732c15c1a6c157",
+      "trader": "0xd01d926e64b15eab812c9c26ecf99a340dc99277",
+      "ruled_at": 1795711468,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": {
+        "fill": [
+          "https://base-rpc.publicnode.com",
+          "https://base.drpc.org"
+        ],
+        "market": [
+          "https://www.okx.com/api/v5/market/history-candles?bar=1m&limit=1&instId=ETH-USDT",
+          "https://api.exchange.coinbase.com/products/ETH-USD/candles"
+        ]
+      }
+    }
+  },
+  "txs": [
+    {
+      "label": "rule FAIR_IN_BAND",
+      "hash": "0xdf1a5f94039c6d1a17c2e767a6ed65ff83667ec8ab6ec012798b180ea6b2d256"
+    },
+    {
+      "label": "rule FAIR_TOLERANCE",
+      "hash": "0xb3fbe08478136b745096ba3ab709564c4b15ae712d830b73d2ca3d896c791d7c"
+    },
+    {
+      "label": "rule OFF_MARKET_FEE",
+      "hash": "0x2ae86c7cb53c2d6eb317ddf8c65336890f8f60929ef6a7ed10112a813f34467c"
+    },
+    {
+      "label": "rule FEE_TAKER",
+      "hash": "0x34b4ff4e53d5bbf5a976ecabaabbff16844b8f8ce62ccceea7a3b11c5d38802d"
+    },
+    {
+      "label": "rule STRANGER",
+      "hash": "0x67c20cb5bf34872501ffed1827d76a25d6f6e6d3a3bec413dc084a60e00dc7db"
+    },
+    {
+      "label": "rule UNKNOWN",
+      "hash": "0xeeebf37f67a5f14009ba5bd4590ef45df41b41eae4bd87fe2c8a4b07919fff90"
+    },
+    {
+      "label": "rule OTHER_CHAIN",
+      "hash": "0x4cb28b3246893d5b36b423540089ad31e223cd5c5f19bc9592df02ad30b1064a"
+    },
+    {
+      "label": "rule again",
+      "hash": "0xf0fec6161528fcd6230355a8aa85db9e63d637991eed4ed5490ee2ed399bd427"
+    }
+  ],
+  "transcript": [
+    "Tape, proven on GenLayer Bradbury with real Base swaps",
+    "  court 0xF6e7dcce5B9A6B4e64b21C8B485070D23eEEade6 | asked by pchg 0xbdb591cddd787956a4fb17a8f4c325366525efd2 | the fill: two Base RPCs; the market: OKX and Coinbase one-minute candles",
+    "\nrulings",
+    "  PASS  a purchase inside the minute's band: FAIR, wanted FAIR | The trader bought at $1708.89 per ETH; the market traded $1708.56 to $1712.82 that minute, within the band.",
+    "  PASS  a purchase 65 bps over the band, within the tolerance: FAIR, wanted FAIR | The trader bought at $1727.93 per ETH; the market traded $1712.15 to $1716.73 that minute, 65 bps outside it, within the 100 bps tolerance.",
+    "  PASS  a sale at the pool price, with 3% taken by a fee in the same transaction: OFF_MARKET, wanted OFF_MARKET | The trader sold at $1663.19 per ETH; the market traded $1714.56 to $1718.39 that minute, 299 bps below its low.",
+    "\nno ruling where there is nothing to rule on",
+    "  PASS  the fee taker in that transaction, who only received: not a swap: nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "  PASS  an account the swap never touched: nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "  PASS  a hash Base never saw: nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "  PASS  a chain the court does not read: nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "\nreads other contracts gate on",
+    "  PASS  fair() is true for a FAIR fill",
+    "  PASS  fair() is false for an OFF_MARKET fill",
+    "  PASS  fair() is false for a fill never ruled",
+    "  PASS  the off-market ruling records what the trader really got, both candles, the band and the miss | sold 14576283077104539 wei for 24243217 USDC units, band 171456000000..171839000000, miss 299 bps",
+    "  PASS  the ruling carries an evidence digest anyone can recompute",
+    "\na final ruling is never changed",
+    "  PASS  asking again about a ruled fill leaves the ruling as it was",
+    "  PASS  the court lists exactly the three rulings | OFF_MARKET, FAIR, FAIR",
+    "\n14/14 checks passed"
+  ]
+}
